@@ -6,8 +6,6 @@ const FALLBACK_IMG = "/placeholder-image.png"
 const thumbnailImg = computed(() => 
   props.game.images.find(img => img.image_type === "Cover")?.image_url || FALLBACK_IMG
 )
-
-
 </script>
 
 <template>
@@ -65,7 +63,7 @@ const thumbnailImg = computed(() =>
 }
 
   &__title {
-    font-size: $font-size-md;
+    font-size: clamp(1rem, 0.852rem + 0.303vw, 1.125rem);
     padding: $spacing-sm 10px;
   }
 
@@ -74,6 +72,10 @@ const thumbnailImg = computed(() =>
     flex-direction: column;
     gap: $spacing-xs;
     padding: 0 10px $spacing-sm;
+
+    p {
+      font-size: clamp(0.875rem, 0.727rem + 0.303vw, 1rem);
+    }
   }
 }
 </style>

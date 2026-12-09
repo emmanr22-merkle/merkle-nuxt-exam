@@ -9,7 +9,6 @@ export interface Game {
   description: string;
   release_date: string;
   genre: {
-    id: number;
     name: string;
   };
 }
@@ -20,3 +19,19 @@ export interface GameStats {
 }
 
 export interface GameWithStats extends Game, GameStats {}
+
+export interface GameDetailsResponse extends Game {
+  developer: {
+    name: string;
+  };
+  reviews: {
+    id: number;
+    review_text: string;
+    rating: number | null;
+    user: {
+      username: string;
+    };
+  }[];
+}
+
+export interface GameDetails extends GameDetailsResponse, GameStats {}
