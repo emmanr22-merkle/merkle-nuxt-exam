@@ -25,3 +25,17 @@ h1 {
   font-size: $font-size-h1;
   margin-top: $spacing-lg;
 }
+
+.skeleton {
+  background-color: #c6c6c6;
+  animation: fadeAnimation 400ms infinite ease alternate;
+}
+
+@keyframes fadeAnimation {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

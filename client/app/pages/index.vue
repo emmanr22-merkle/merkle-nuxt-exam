@@ -27,7 +27,8 @@
       )
     },
     {
-      lazy: true
+      lazy: true,
+      // server: false
     }
   )
 
@@ -79,9 +80,9 @@
     </div>
   </div>
 
-  <p v-if="status === 'idle' || status === 'pending'"> 
-    Loading . . .
-  </p>
+  <div v-if="status === 'idle' || status === 'pending'" class="grid-lists skeleton-lists"> 
+    <div class="skeleton" v-for="n in 15">Loading</div>
+  </div>
 
   <div v-else-if="error">
     <p>Something went wrong</p>
@@ -123,5 +124,12 @@
 .filter-section__item {
   display: flex;
   gap: 5px;
+}
+
+.skeleton {
+  height: 480px;
+  text-align: center;
+  line-height: 480px;
+  color: #999;
 }
 </style>
