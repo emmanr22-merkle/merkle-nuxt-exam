@@ -43,9 +43,9 @@
 <template>
   <h1>Top 15 Games</h1>
 
-  <div v-if="status === 'idle' || status === 'pending'" class="grid-lists"> 
-    <div v-for="n in 15" :key="n" class="skeleton">skeleton</div>
-  </div>
+  <p v-if="status === 'idle' || status === 'pending'"> 
+    Loading . . .
+  </p>
 
   <div v-else-if="error">
     <p>Something went wrong</p>

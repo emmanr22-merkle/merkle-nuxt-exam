@@ -1,4 +1,5 @@
 export interface Game {
+  id: number;
   images: {
     id: number;
     image_url: string;
