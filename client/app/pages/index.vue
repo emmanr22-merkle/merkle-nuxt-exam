@@ -42,6 +42,18 @@
       return a.average_rating - b.average_rating
     })
   })
+
+  const selectedGenre = ref("")
+  const genres = computed(() => {
+    const names = (games.value ?? []).map(game => game.genre.name)
+    return [...new Set(names)]
+  })
+
+  const gameLists = computed(() =>
+    selectedGenre.value === ""
+      ? sortedGames.value
+      : sortedGames.value.filter(game => game.genre.name === selectedGenre.value)
+  )
 </script>
 
 <template>
@@ -53,6 +65,15 @@
         <select id="sory-by" v-model="sortBy">
           <option value="rating">Rating</option>
           <option value="release">Release</option>
+        </select>
+      </div>
+      <div class="filter-section__item">
+        <label for="sort-by">Genre</label>
+        <select id="sory-by" v-model="selectedGenre">
+          <option value="">All genres</option>
+          <option v-for="genre in genres" :key="genre" :value="genre">
+            {{ genre }}
+          </option>
         </select>
       </div>
     </div>
@@ -67,7 +88,7 @@
   </div>
 
   <ul else class="grid-lists">
-    <li v-for="game in sortedGames">
+    <li v-for="game in gameLists">
       <GameCard :game="game" />
     </li>
   </ul>
@@ -92,6 +113,11 @@
     justify-content: space-between;
     align-items: center;
   }
+}
+
+.filter-section {
+  display: flex;
+  gap: $spacing-sm;
 }
 
 .filter-section__item {
