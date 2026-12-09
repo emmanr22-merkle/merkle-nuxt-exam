@@ -12,4 +12,4 @@ $spacing-lg: 2.5rem;
 $font-size-sm: 0.875rem;
 $font-size-md: 1.25rem;
 $font-size-lg: 2.5rem;
-$font-size-h1: 3rem;
+$font-size-h1: clamp(2.125rem, 1.411rem + 1.488vw, 2.75rem);

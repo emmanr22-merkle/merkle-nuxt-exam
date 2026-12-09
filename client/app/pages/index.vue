@@ -31,17 +31,32 @@
     }
   )
 
+  const sortBy = ref<"rating" | "release">("rating");
   const sortedGames = computed(() => {
     if (!games.value) return [];
 
     return [...games.value].sort((a, b) => {
+      if (sortBy.value === "release") {
+        return b.release_date.localeCompare(a.release_date)
+      }
       return a.average_rating - b.average_rating
     })
   })
 </script>
 
 <template>
-  <h1>Top 15 Games</h1>
+  <div class="header">
+    <h1>Top 15 Games</h1>
+    <div class="filter-section">
+      <div class="filter-section__item">
+        <label for="sort-by">Sort by</label>
+        <select id="sory-by" v-model="sortBy">
+          <option value="rating">Rating</option>
+          <option value="release">Release</option>
+        </select>
+      </div>
+    </div>
+  </div>
 
   <p v-if="status === 'idle' || status === 'pending'"> 
     Loading . . .
@@ -66,5 +81,21 @@
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: $spacing-md;
   margin-top: $spacing-lg;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+
+  @media screen and (min-width: 981px) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.filter-section__item {
+  display: flex;
+  gap: 5px;
 }
 </style>
