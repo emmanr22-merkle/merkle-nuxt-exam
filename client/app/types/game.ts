@@ -13,7 +13,9 @@ export interface Game {
   }
 }
 
-export interface GameWithStats extends Game {
-  average_rating: number | null;
+export interface GameStats {
+  average_rating: number;
   total_reviews: number;
 }
+
+export interface GameWithStats extends Game, GameStats {}
