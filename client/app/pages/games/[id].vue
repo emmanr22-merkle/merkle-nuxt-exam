@@ -29,6 +29,12 @@ const featuredImg = computed(() => {
     FALLBACK_IMG
   )
 })
+
+const averageRating = computed(() => 
+  game?.value?.average_rating === null 
+    ? "No Rating"
+    : `${game.value?.average_rating.toFixed(1)} / 10` 
+)
 </script>
 
 <template>
@@ -60,6 +66,9 @@ const featuredImg = computed(() => {
     </div>
     <div class="content__summaries">
       <p v-if="game?.description">{{  game?.description }}</p>
+      <p>
+        Average Rating: <strong>{{ averageRating }}</strong>
+      </p>
       <p>
         Developer: <strong>{{ game?.developer.name || "Anonymous" }}</strong>
       </p>
