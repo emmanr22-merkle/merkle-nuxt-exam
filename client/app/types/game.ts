@@ -2,7 +2,7 @@ export interface Game {
   images: {
     id: number;
     image_url: string;
-    image_type: string;
+    image_type: "Screenshot" | "Cover" | "Artwork";
   }[];
   title: string;
   description: string;
@@ -10,7 +10,7 @@ export interface Game {
   genre: {
     id: number;
     name: string;
-  }
+  };
 }
 
 export interface GameStats {

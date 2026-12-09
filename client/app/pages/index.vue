@@ -31,11 +31,40 @@
     }
   )
 
-  console.log(games.value);
+  const sortedGames = computed(() => {
+    if (!games.value) return [];
 
-  
+    return [...games.value].sort((a, b) => {
+      return a.average_rating - b.average_rating
+    })
+  })
 </script>
 
 <template>
   <h1>Top 15 Games</h1>
+
+  <div v-if="status === 'idle' || status === 'pending'" class="grid-lists"> 
+    <div v-for="n in 15" :key="n" class="skeleton">skeleton</div>
+  </div>
+
+  <div v-else-if="error">
+    <p>Something went wrong</p>
+  </div>
+
+  <ul else class="grid-lists">
+    <li v-for="game in sortedGames">
+      <GameCard :game="game" />
+    </li>
+  </ul>
 </template>
+
+<style lang="scss" scoped>
+@use "~/assets/variables" as *;
+
+.grid-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: $spacing-md;
+  margin-top: $spacing-lg;
+}
+</style>

@@ -5,5 +5,6 @@ export default defineNuxtConfig({
   css: ["~/assets/main.scss"],
   routeRules: {
     "/api/v1/**": { proxy: "http://localhost:8000/api/v1/**" },
+    "/media/**": { proxy: "http://localhost:8000/media/**" },
   },
 });
